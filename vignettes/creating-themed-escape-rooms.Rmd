@@ -175,7 +175,7 @@ is a two-room activity and `medfull` uses all three rooms.
 Before submitting a pull request, register the pack in your R session, inspect
 the rooms and escape sequences, and then start a test game.
 
-```{r}
+```{r, eval = FALSE}
 register_room_pack(medicine_pack, replace = TRUE)
 
 list_rooms()
@@ -184,6 +184,11 @@ list_escapes()
 medicine_escape <- build_escape("medfull")
 medicine_escape$room_ids
 ```
+
+This block is intentionally not evaluated while the vignette is built because
+registration changes the catalogue for the rest of the R session. Run it
+interactively when testing the pack; a fresh package session continues to list
+only genuinely bundled and deliberately registered sequences.
 
 To play it interactively:
 

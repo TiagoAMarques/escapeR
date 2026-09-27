@@ -227,6 +227,14 @@ register_room_pack <- function(pack, replace = FALSE) {
   )
 }
 
+.builtin_escape <- function() {
+  list(
+    id = "foundations",
+    pack_id = "builtin",
+    room_ids = .builtin_room_ids()
+  )
+}
+
 .room_registry <- function() {
   rooms <- .room_definitions()
   addons <- as.list(.room_addons, all.names = TRUE)
@@ -277,13 +285,19 @@ register_room_pack <- function(pack, replace = FALSE) {
 
 #' Build a custom escape room sequence
 #'
-#' @param rooms Character vector of room IDs. Use `list_rooms()` to see the
-#'   bundled rooms that can be combined.
+#' @param rooms Character vector of room IDs, or the ID of a named sequence
+#'   shown by `list_escapes()`. Use `list_rooms()` to see the rooms that can be
+#'   combined. By default, builds the `foundations` sequence.
 #' @return An escape sequence object that can be passed to `escape()`.
 #' @export
 build_escape <- function(rooms = .builtin_room_ids()) {
-  if (length(rooms) == 1L && exists(tolower(rooms), envir = .escape_addons, inherits = FALSE)) {
-    rooms <- get(tolower(rooms), envir = .escape_addons, inherits = FALSE)$room_ids
+  if (length(rooms) == 1L) {
+    escape_id <- tolower(rooms)
+    if (identical(escape_id, .builtin_escape()$id)) {
+      rooms <- .builtin_escape()$room_ids
+    } else if (exists(escape_id, envir = .escape_addons, inherits = FALSE)) {
+      rooms <- get(escape_id, envir = .escape_addons, inherits = FALSE)$room_ids
+    }
   }
   selected <- .rooms(rooms)
   structure(
@@ -308,20 +322,16 @@ build_escape <- function(rooms = .builtin_room_ids()) {
   stop("`escape` must be created by build_escape() or be a character vector of room IDs.", call. = FALSE)
 }
 
-#' List registered escape sequences
+#' List available named escape sequences
 #'
-#' @return A data frame with available registered escape sequences.
+#' @return A data frame with the built-in `foundations` sequence and any
+#'   registered room-pack sequences.
 #' @export
 list_escapes <- function() {
-  escapes <- as.list(.escape_addons, all.names = TRUE)
-  if (!length(escapes)) {
-    return(data.frame(
-      id = character(),
-      pack_id = character(),
-      rooms = character(),
-      stringsAsFactors = FALSE
-    ))
-  }
+  escapes <- c(
+    list(.builtin_escape()),
+    as.list(.escape_addons, all.names = TRUE)
+  )
   data.frame(
     id = vapply(escapes, `[[`, character(1), "id"),
     pack_id = vapply(escapes, `[[`, character(1), "pack_id"),

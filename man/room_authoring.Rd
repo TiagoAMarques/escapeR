@@ -21,7 +21,7 @@ register_room_pack(pack, replace = FALSE)
 register_rooms(..., replace = FALSE)
 }
 \arguments{
-\item{rooms}{Character vector of room IDs for \code{build_escape()}, or a list of room objects for \code{new_room_pack()}. Use \code{list_rooms()} to see bundled and registered rooms.}
+\item{rooms}{Character vector of room IDs for \code{build_escape()}, the ID of a named sequence shown by \code{list_escapes()}, or a list of room objects for \code{new_room_pack()}. Use \code{list_rooms()} to see bundled and registered rooms. By default, \code{build_escape()} builds the \code{foundations} sequence.}
 \item{id}{Unique room ID: a word of at most 8 characters.}
 \item{module, title, learning_goal, introduction, challenge}{Character strings describing the room.}
 \item{description}{Character string describing a room pack.}
@@ -35,10 +35,11 @@ register_rooms(..., replace = FALSE)
 \item{...}{Room objects created by \code{new_room()}, or a list of room objects.}
 \item{replace}{Logical. If \code{TRUE}, replace a previously registered room with the same ID.}
 }
-\value{\code{build_escape()} returns an escape sequence object for \code{escape()}. \code{list_escapes()} returns a data frame of registered sequences. \code{new_room()} returns a modular room object. \code{new_room_pack()} returns a shareable room pack. Registration helpers return IDs invisibly.}
+\value{\code{build_escape()} returns an escape sequence object for \code{escape()}. \code{list_escapes()} returns a data frame containing the built-in \code{foundations} sequence and registered room-pack sequences. \code{new_room()} returns a modular room object. \code{new_room_pack()} returns a shareable room pack. Registration helpers return IDs invisibly.}
 \description{Helpers for composing custom escape-room sequences and adding contributed rooms or room packs.}
 \examples{
 build_escape(c("console", "vector"))$room_ids
+build_escape("foundations")$room_ids
 list_escapes()
 room <- new_room(
   id = "meanroom", module = "Arithmetic", title = "A field sample",

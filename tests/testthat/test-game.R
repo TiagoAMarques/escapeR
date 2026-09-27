@@ -12,7 +12,24 @@ test_that("game can start and accept first answer", {
   local_test_progress()
   player <- paste0("test_", Sys.getpid())
   escape(player = player, reset = TRUE)
+  expect_equal(escapeR:::.state$progress$escape_ids, escapeR:::.builtin_room_ids())
   expect_true(submit(70))
+})
+
+test_that("foundations is the named built-in default escape", {
+  local_test_progress()
+  builtin_ids <- escapeR:::.builtin_room_ids()
+  available <- list_escapes()
+  foundations <- available[available$id == "foundations", , drop = FALSE]
+
+  expect_equal(nrow(foundations), 1L)
+  expect_equal(foundations$pack_id, "builtin")
+  expect_equal(foundations$rooms, paste(builtin_ids, collapse = ", "))
+  expect_equal(build_escape("foundations")$room_ids, builtin_ids)
+
+  player <- paste0("foundations_", Sys.getpid())
+  escape(player = player, reset = TRUE, escape = "foundations")
+  expect_equal(escapeR:::.state$progress$escape_ids, builtin_ids)
 })
 
 test_that("escape command is not accepted as a player name", {

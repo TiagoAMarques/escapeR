@@ -31,6 +31,15 @@ escape()
 
 In an interactive R session, `escape()` asks for your player name. Use a short
 name you can remember, because `escapeR` saves your progress under that name.
+For a new player, omitting the `escape` argument starts the built-in
+`foundations` sequence. A returning player instead resumes whichever sequence
+is saved in that profile. The `foundations` sequence begins with the `console`
+room and then moves through the package's core R and ecological-statistics
+rooms. You can also name it explicitly:
+
+```{r, eval = FALSE}
+escape(player = "ana", reset = TRUE, escape = "foundations")
+```
 
 You can also provide your player name directly:
 
@@ -206,13 +215,21 @@ The same `escape()` command starts the custom sequence. The only difference is
 that the `escape` argument receives an escape sequence created with
 `build_escape()`.
 
-If room packs have been registered, `list_escapes()` shows named sequences:
+`list_escapes()` shows all named sequences, including the built-in
+`foundations` sequence and sequences supplied by registered room packs:
 
 ```{r}
 list_escapes()
 ```
 
-Those named sequences can also be passed to `build_escape()`.
+Those named sequences can also be passed to `build_escape()`. For a new or
+reset game, omitting the sequence selects `foundations`, so these two calls
+select the same rooms:
+
+```{r, eval = FALSE}
+escape(player = "ana", reset = TRUE)
+escape(player = "ana", reset = TRUE, escape = "foundations")
+```
 
 ## Useful commands
 

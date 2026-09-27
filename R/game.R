@@ -4,7 +4,8 @@
 #'   player is asked for a name.
 #' @param reset Logical. If `TRUE`, restart the named player's game.
 #' @param escape Escape sequence created by `build_escape()`, or a character
-#'   vector of room IDs. Defaults to the bundled room sequence.
+#'   vector of room IDs. New and reset games default to the built-in
+#'   `foundations` sequence; saved games resume their existing sequence.
 #' @return Invisibly returns the current progress list.
 #' @export
 escape <- function(player = NULL, reset = FALSE, escape = NULL) {
