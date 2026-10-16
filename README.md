@@ -4,7 +4,7 @@ You are locked inside an Ecological Statistics escape room.
 
 The doors open with R.
 
-`escapeR` is a classroom game where you learn and practise R by solving small
+`escapeR` is a classroom game where you learn and practice R by solving small
 ecological-statistics puzzles. Each room gives you a short story, a task, and a
 lock. You use ordinary R commands to inspect data, make plots, fit models, and
 think through ecological evidence. When you have the answer, submit it and move
