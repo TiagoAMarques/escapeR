@@ -1,0 +1,481 @@
+:root {
+  --escape-ink: #102a36;
+  --escape-navy: #09263b;
+  --escape-navy-soft: #123e55;
+  --escape-teal: #17b8a6;
+  --escape-cyan: #62d8df;
+  --escape-lime: #b7df4a;
+  --escape-paper: #f4f7f8;
+  --escape-card: #ffffff;
+  --escape-line: rgba(16, 42, 54, 0.13);
+}
+
+body {
+  font-family: "Aptos", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--escape-ink);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .navbar-brand, .escape-title {
+  font-family: "Aptos Display", "Segoe UI", system-ui, sans-serif;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.navbar {
+  background: rgba(7, 31, 47, 0.97) !important;
+  border-bottom: 1px solid rgba(98, 216, 223, 0.22);
+  backdrop-filter: blur(14px);
+}
+
+.navbar-brand {
+  letter-spacing: -0.04em;
+}
+
+.navbar .navbar-brand,
+.navbar .navbar-nav .nav-link,
+.navbar .navbar-toggler,
+.navbar .lightswitch {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.navbar .navbar-nav .nav-link:hover,
+.navbar .navbar-nav .nav-link:focus,
+.navbar .navbar-nav .nav-link.active {
+  color: var(--escape-lime) !important;
+}
+
+.navbar-brand::first-letter {
+  color: var(--escape-cyan);
+}
+
+.container.template-home > .row > main {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+.container.template-home > .row > aside {
+  display: none;
+}
+
+.container.template-home main {
+  padding-top: 0;
+}
+
+.container.template-home main > h2 {
+  margin: 5.5rem auto 1rem;
+  max-width: 840px;
+  text-align: center;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.03;
+}
+
+.escape-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.92fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+  min-height: 660px;
+  margin: 0 calc(50% - 50vw);
+  padding: clamp(4.5rem, 9vw, 8rem) max(5vw, calc((100vw - 1200px) / 2));
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(circle at 78% 18%, rgba(98, 216, 223, 0.22), transparent 25%),
+    radial-gradient(circle at 12% 82%, rgba(183, 223, 74, 0.11), transparent 28%),
+    linear-gradient(130deg, #071f2f 0%, #0b3047 54%, #075765 100%);
+}
+
+.escape-hero::before,
+.escape-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border: 1px solid rgba(98, 216, 223, 0.13);
+  transform: rotate(45deg);
+}
+
+.escape-hero::before {
+  width: 440px;
+  height: 440px;
+  top: -300px;
+  left: 22%;
+}
+
+.escape-hero::after {
+  width: 520px;
+  height: 520px;
+  right: -310px;
+  bottom: -310px;
+}
+
+.escape-kicker {
+  margin: 0 0 0.8rem;
+  color: #0c7d80;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.escape-hero .escape-kicker,
+.escape-cta .escape-kicker {
+  color: var(--escape-lime);
+}
+
+.escape-title {
+  margin: 0;
+  max-width: 760px;
+  color: #fff;
+  font-size: clamp(3.2rem, 7vw, 6.7rem);
+  line-height: 0.91;
+}
+
+.escape-title span {
+  color: var(--escape-cyan);
+}
+
+.escape-lead {
+  max-width: 670px;
+  margin: 1.7rem 0 2rem;
+  color: rgba(255,255,255,0.82);
+  font-size: clamp(1.05rem, 1.9vw, 1.3rem);
+  line-height: 1.65;
+}
+
+.escape-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.escape-actions .btn-primary {
+  color: #062832;
+  background: var(--escape-lime);
+  border-color: var(--escape-lime);
+  font-weight: 750;
+}
+
+.escape-actions .btn-primary:hover {
+  color: #062832;
+  background: #c9ef64;
+  border-color: #c9ef64;
+  transform: translateY(-2px);
+}
+
+.escape-actions .btn-outline-light:hover {
+  color: var(--escape-navy);
+}
+
+.escape-proof {
+  margin: 1.5rem 0 0;
+  color: rgba(255,255,255,0.62);
+  font-size: 0.87rem;
+}
+
+.escape-proof span {
+  color: var(--escape-cyan);
+}
+
+.escape-terminal {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(98, 216, 223, 0.26);
+  border-radius: 1.1rem;
+  background: rgba(4, 20, 32, 0.77);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.34);
+  transform: rotate(1.2deg);
+}
+
+.escape-terminal__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.045);
+}
+
+.escape-terminal__bar span {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: #ff6b6b;
+}
+
+.escape-terminal__bar span:nth-child(2) { background: #ffd166; }
+.escape-terminal__bar span:nth-child(3) { background: #63d471; }
+
+.escape-terminal__bar strong {
+  margin-left: auto;
+  color: rgba(255,255,255,0.46);
+  font: 600 0.72rem/1 system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.escape-terminal pre {
+  min-height: 410px;
+  margin: 0;
+  padding: 2rem;
+  border: 0;
+  color: #e8f6f7;
+  background: transparent;
+  font-size: clamp(0.82rem, 1.4vw, 1rem);
+  line-height: 1.72;
+}
+
+.escape-terminal .prompt { color: var(--escape-lime); }
+.escape-terminal .comment { color: #76949e; }
+.escape-terminal .output { color: var(--escape-cyan); }
+
+.escape-keyhole {
+  position: absolute;
+  right: 2rem;
+  bottom: 1.8rem;
+  width: 3.2rem;
+  height: 4.7rem;
+  opacity: 0.13;
+  background: radial-gradient(circle at 50% 30%, #fff 0 27%, transparent 29%), linear-gradient(90deg, transparent 34%, #fff 35% 65%, transparent 66%);
+}
+
+.escape-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  margin: 0 calc(50% - 50vw);
+  padding: 0 max(5vw, calc((100vw - 1200px) / 2));
+  background: #cbd9dc;
+}
+
+.escape-stats > div {
+  display: flex;
+  min-height: 130px;
+  padding: 1.55rem;
+  flex-direction: column;
+  justify-content: center;
+  background: #eaf1f2;
+}
+
+.escape-stats strong {
+  color: #087f8c;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.escape-stats span {
+  margin-top: 0.55rem;
+  color: #46616b;
+  font-size: 0.9rem;
+}
+
+.escape-section-lead {
+  max-width: 720px;
+  margin: 0 auto 2.8rem;
+  color: #5b7179;
+  text-align: center;
+  font-size: 1.12rem;
+}
+
+.escape-steps,
+.escape-quests,
+.escape-learning {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.escape-steps { grid-template-columns: repeat(3, 1fr); }
+.escape-quests,
+.escape-learning { grid-template-columns: repeat(2, 1fr); }
+
+.escape-steps article,
+.escape-quest,
+.escape-learning > div {
+  position: relative;
+  padding: clamp(1.5rem, 3vw, 2.3rem);
+  border: 1px solid var(--escape-line);
+  border-radius: 1rem;
+  background: var(--escape-card);
+  box-shadow: 0 14px 40px rgba(16, 42, 54, 0.06);
+}
+
+.escape-steps article {
+  overflow: hidden;
+}
+
+.escape-step-number {
+  display: block;
+  margin-bottom: 2rem;
+  color: #69a6aa;
+  font: 800 0.8rem/1 system-ui, sans-serif;
+  letter-spacing: 0.15em;
+}
+
+.escape-steps article::after {
+  content: "";
+  position: absolute;
+  top: -38px;
+  right: -38px;
+  width: 100px;
+  height: 100px;
+  border: 18px solid rgba(23, 184, 166, 0.08);
+  border-radius: 50%;
+}
+
+.escape-steps h3,
+.escape-quest h3,
+.escape-learning h3 {
+  margin-top: 0;
+  color: var(--escape-ink);
+  font-size: 1.55rem;
+}
+
+.escape-steps p,
+.escape-quest p,
+.escape-learning p,
+.escape-quest li {
+  color: #536a73;
+  line-height: 1.65;
+}
+
+.escape-quest {
+  padding-top: 3rem;
+}
+
+.escape-quest--featured {
+  border-color: rgba(23, 184, 166, 0.45);
+  background: linear-gradient(150deg, #ffffff 40%, #e8f8f6 100%);
+}
+
+.escape-quest__badge {
+  position: absolute;
+  top: 0;
+  right: 1.3rem;
+  padding: 0.42rem 0.8rem;
+  border-radius: 0 0 0.55rem 0.55rem;
+  color: #06363d;
+  background: var(--escape-lime);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.escape-quest ul {
+  padding-left: 1.2rem;
+}
+
+.escape-quest li::marker {
+  color: var(--escape-teal);
+}
+
+.escape-text-link {
+  color: #087f8c;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.escape-text-link:hover span {
+  display: inline-block;
+  transform: translateX(4px);
+}
+
+.escape-mini-code {
+  margin: 1.4rem 0 0;
+  border: 1px solid rgba(8, 127, 140, 0.16);
+  background: #eef7f7;
+}
+
+.escape-learning > div {
+  min-height: 260px;
+}
+
+.escape-learning > div:first-child {
+  color: #fff;
+  background: linear-gradient(145deg, #0b3047, #075765);
+}
+
+.escape-learning > div:first-child h3,
+.escape-learning > div:first-child p {
+  color: #fff;
+}
+
+.escape-learning > div:first-child p:last-child {
+  color: rgba(255,255,255,0.75);
+}
+
+.escape-cta {
+  margin: 5.5rem calc(50% - 50vw) 0;
+  padding: clamp(4rem, 8vw, 7rem) 5vw;
+  color: #fff;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 120%, rgba(98, 216, 223, 0.32), transparent 38%),
+    var(--escape-navy);
+}
+
+.escape-cta h2 {
+  max-width: 720px;
+  margin: 0 auto 1.5rem;
+  color: #fff;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+}
+
+.escape-install {
+  display: table;
+  margin: 0 auto 1.4rem;
+  padding: 0.8rem 1.2rem;
+  border: 1px solid rgba(98, 216, 223, 0.25);
+  border-radius: 0.6rem;
+  background: rgba(0,0,0,0.23);
+}
+
+.escape-install code {
+  color: var(--escape-cyan);
+  background: transparent;
+}
+
+[data-bs-theme="dark"] body {
+  --escape-ink: #e5f1f2;
+  --escape-paper: #0e2029;
+  --escape-card: #142a34;
+  --escape-line: rgba(152, 208, 211, 0.18);
+}
+
+[data-bs-theme="dark"] .escape-stats { background: #223b43; }
+[data-bs-theme="dark"] .escape-stats > div { background: #142a34; }
+[data-bs-theme="dark"] .escape-stats span,
+[data-bs-theme="dark"] .escape-steps p,
+[data-bs-theme="dark"] .escape-quest p,
+[data-bs-theme="dark"] .escape-learning p,
+[data-bs-theme="dark"] .escape-quest li { color: #b8cbd0; }
+[data-bs-theme="dark"] .escape-quest--featured { background: linear-gradient(150deg, #142a34 40%, #123a3d 100%); }
+[data-bs-theme="dark"] .escape-mini-code { background: #102830; }
+
+@media (max-width: 900px) {
+  .escape-hero { grid-template-columns: 1fr; min-height: auto; }
+  .escape-terminal { max-width: 620px; transform: none; }
+  .escape-stats { grid-template-columns: repeat(2, 1fr); }
+  .escape-steps { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  .escape-hero { padding-top: 4rem; padding-bottom: 4rem; }
+  .escape-title { font-size: clamp(3rem, 16vw, 4.8rem); }
+  .escape-quests,
+  .escape-learning { grid-template-columns: 1fr; }
+  .escape-stats { grid-template-columns: 1fr; }
+  .escape-stats > div { min-height: 100px; }
+  .escape-actions .btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .escape-actions .btn,
+  .escape-text-link span {
+    transition: transform 160ms ease, background-color 160ms ease;
+  }
+}

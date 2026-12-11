@@ -1,0 +1,89 @@
+url: https://tiagoamarques.github.io/escapeR/
+
+template:
+  bootstrap: 5
+  light-switch: true
+  theme: a11y-light
+  theme-dark: a11y-dark
+  bslib:
+    bg: "#f4f7f8"
+    fg: "#132a35"
+    primary: "#087f8c"
+    link-color: "#087f8c"
+    link-hover-color: "#055f69"
+    border-radius: "0.8rem"
+    btn-border-radius: "999px"
+    code-bg: "#e7f2f3"
+
+home:
+  strip_header: true
+
+navbar:
+  bg: dark
+  type: dark
+  structure:
+    left: [home, start, reference, articles, news]
+    right: [search, github, lightswitch]
+  components:
+    home:
+      text: Home
+      href: index.html
+    start:
+      text: Start playing
+      href: articles/getting-started-with-escapeR.html
+    articles:
+      text: Guides
+      menu:
+      - text: Getting started
+        href: articles/getting-started-with-escapeR.html
+      - text: Create themed rooms
+        href: articles/creating-themed-escape-rooms.html
+      - text: Student room coursework
+        href: articles/student-room-coursework.html
+
+articles:
+- title: Play escapeR
+  navbar: ~
+  contents:
+  - getting-started-with-escapeR
+- title: Build your own rooms
+  contents:
+  - creating-themed-escape-rooms
+  - student-room-coursework
+
+reference:
+- title: Package overview
+  contents:
+  - escapeR-package
+- title: Play the game
+  desc: Start a quest, solve locks, request hints, and manage progress.
+  contents:
+  - escape
+  - play
+  - submit
+  - hint
+  - status
+  - reset_game
+  - delete_progress
+- title: Explore and compose quests
+  desc: Inspect available content or assemble a custom escape sequence.
+  contents:
+  - list_rooms
+  - list_escapes
+  - build_escape
+- title: Create room packs
+  desc: Author and register reusable rooms and named escape sequences.
+  contents:
+  - new_room
+  - register_rooms
+  - new_room_pack
+  - register_room_pack
+- title: Bundled data and files
+  contents:
+  - survey_counts
+  - escapeR_file
+
+footer:
+  structure:
+    left: developed_by
+    right: built_with
